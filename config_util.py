@@ -12,7 +12,7 @@ def parse_config(configFile):
     config = configparser.ConfigParser()
     config.read(configFile)
     pars = {}
-    pars['exp_name'] = config.get('Main','exp_name')
+    #pars['exp_name'] = config.get('Main','exp_name')
     pars['hutch'] = config.get('Main','hutch')
     pars['update_events'] = config.getint('Update','update_events')
     xmin = config.getint('Processing','xmin')
@@ -26,6 +26,8 @@ def parse_config(configFile):
     pars['energy'] = config.getfloat('Main','energy')
     pars['thresh'] = config.getint('Processing','thresh')
     pars['ipm_threshold'] = config.getint('Processing','ipm_threshold')
+    #det_str = config.get('Setup','detnames')
+    #pars['detnames'] = [x.strip() for x in det_str.split(',')]
 
 
     return pars

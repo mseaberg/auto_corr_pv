@@ -1,7 +1,8 @@
 source /reg/g/psdm/etc/psconda.sh
 
 # find available nodes
-NODES=`wherepsana`
+#NODES=`wherepsana`
+NODES=daq-xcs-mon11,daq-xcs-mon12
 # get name of first node
 IND=$((`expr index "$NODES" ,`-1))
 NODE1=`expr substr $NODES 1 $IND`
@@ -19,7 +20,7 @@ EXP=`get_curr_exp`
 CONFIG=config.cfg
 
 # start plots
-psplot -s $NODE1 centroid_image &
+psplot -s $NODE1 average_image auto_corr gaussian_fit &
 
 # start shared memory process
 ssh $NODE1 "source /reg/g/psdm/etc/psconda.sh; cd $HEREDIR; source start_shmem2.sh -s $NODES -n $NUM -e $EXP -c $CONFIG"
