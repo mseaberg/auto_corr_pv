@@ -245,6 +245,8 @@ def runmaster(nClients,args,pars,comm,rank,size):
 #
     # initialize arrays
 
+    speckle_mask = np.load('HXRSD_speckle_ROI.npy')
+
     n = 30
     x = np.arange(2*n)-n
     
@@ -261,11 +263,11 @@ def runmaster(nClients,args,pars,comm,rank,size):
 
     nevent = -1
 
-    cx_PV = epics.PV('XCS:USER:SND:X_CENTROID')
-    cy_PV = epics.PV('XCS:USER:SND:Y_CENTROID')
+    cx_PV = epics.PV('XCS:USER:SND:SPECKLE_X_SHMEM')
+    cy_PV = epics.PV('XCS:USER:SND:SPECKLE_Y_SHMEM')
     wx_PV = epics.PV('XCS:USER:SND:X_WIDTH')
     wy_PV = epics.PV('XCS:USER:SND:Y_WIDTH')
-    intensity_PV = epics.PV('XCS:USER:SND:INTENSITY')
+    intensity_PV = epics.PV('XCS:USER:SND:SPECKLE_AMP_SHMEM')
 
     numEvents = 0
 
@@ -308,9 +310,11 @@ def runmaster(nClients,args,pars,comm,rank,size):
             #    print('sending image')
 
             if i1==updateEvents:
-                numEvents += 15*update_events
+                numEvents += updateEvents*update_events
                 mask0 = np.zeros_like(avImage)
-                mask0[400:575,25:125] = 1
+                #mask0[400:575,25:125] = 1
+                #mask0[0:300,0:300] = 1
+                mask0 = speckle_mask
                 simg = scipy.ndimage.gaussian_filter(avImage,sigma=15)
                 cc = crosscor(mask0.shape, mask0, 'symavg')
                 a = cc(avImage/simg)

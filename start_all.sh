@@ -1,8 +1,8 @@
 source /reg/g/psdm/etc/psconda.sh
 
 # find available nodes
-#NODES=`wherepsana`
-NODES=daq-xcs-mon11,daq-xcs-mon12
+NODES=`wherepsana`
+#NODES=daq-xcs-mon11,daq-xcs-mon12
 # get name of first node
 IND=$((`expr index "$NODES" ,`-1))
 NODE1=`expr substr $NODES 1 $IND`
